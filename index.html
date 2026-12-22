@@ -420,6 +420,31 @@ footer .vw{display:block;margin-top:4px;color:#c8f031;font-size:12px}
   .hero .wrap{padding-bottom:64px;padding-top:90px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* DM 型錄按鈕：彩虹旋轉外框＋閃光＋NEW */
+@property --dma{syntax:'<angle>';inherits:false;initial-value:0deg}
+.dmbtn{position:relative;flex-shrink:0;display:inline-flex;padding:2.5px;border-radius:14px;text-decoration:none;
+  background:conic-gradient(from var(--dma),#ff3d77,#ffb400,#c8f031,#19d3c5,#4d7cff,#b44dff,#ff3d77);
+  animation:dmspin 3s linear infinite,dmbob 2.4s ease-in-out infinite;box-shadow:0 0 18px rgba(255,61,119,.45),0 0 28px rgba(25,211,197,.3)}
+.dmin{position:relative;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:12px;background:#071a1d;overflow:hidden}
+.dmin::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:dmshine 2.8s ease-in-out infinite}
+.dmt{font-family:var(--mono,inherit);font-weight:900;font-size:22px;letter-spacing:1px;line-height:1;
+  background:linear-gradient(90deg,#ff3d77,#ffb400,#c8f031,#19d3c5,#4d7cff,#b44dff,#ff3d77);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:dmflow 4s linear infinite}
+.dms{font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.dmnew{position:absolute;top:-10px;right:-12px;font-style:normal;font-size:10px;font-weight:900;color:#071a1d;background:#c8f031;border-radius:20px;padding:1px 6px;box-shadow:0 0 0 2px #071a1d;animation:dmpop 1.6s ease-in-out infinite}
+.spk{position:absolute;font-style:normal;color:#ffe066;font-size:12px;pointer-events:none;opacity:0;animation:dmtw 2.2s ease-in-out infinite}
+.spk.s1{left:-8px;top:-6px}.spk.s2{right:30%;bottom:-11px;color:#7ff7ec;animation-delay:.7s}.spk.s3{left:40%;top:-12px;color:#ff8fb3;animation-delay:1.4s}
+.dmbtn:hover{animation-duration:1s,2.4s;transform:scale(1.06)}
+.dmbtn:focus-visible{outline:3px solid #c8f031;outline-offset:3px}
+@keyframes dmspin{to{--dma:360deg}}
+@keyframes dmbob{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes dmshine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes dmflow{to{background-position:300% 0}}
+@keyframes dmpop{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.15) rotate(6deg)}}
+@keyframes dmtw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+@media (max-width:760px){.dmin{padding:5px 9px;gap:0}.dms{display:none}.dmt{font-size:18px}.nav .wrap{gap:10px}}
+@media (prefers-reduced-motion:reduce){.dmbtn,.dmin::after,.dmt,.dmnew,.spk{animation:none}.spk{display:none}}
 </style>
 </head>
 <body>
@@ -427,6 +452,7 @@ footer .vw{display:block;margin-top:4px;color:#c8f031;font-size:12px}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.jpg" alt="">富林組合屋</a>
+    <a class="dmbtn" href="dm.pdf" target="_blank" rel="noopener" aria-label="打開最新型錄 DM（PDF）"><span class="dmin"><span class="dmt">DM</span><span class="dms">最新型錄</span></span><i class="dmnew">NEW</i><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></a>
     <nav class="menu" aria-label="主選單">
       <a href="#steel">組合屋</a>
       <a href="#cases">精彩實績</a>
